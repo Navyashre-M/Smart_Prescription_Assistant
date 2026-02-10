@@ -1,0 +1,66 @@
+<!-- templates/welcome.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Prescription Assistant — Welcome</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f4fbff; }
+    .brand { color: #0d6efd; font-weight:700; }
+    .card { border-radius: 12px; }
+    .nav-card { background: #fff; border-radius:10px; box-shadow:0 6px 12px rgba(13,110,253,0.06); }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-light" style="background:#e9f2ff;">
+  <div class="container">
+    <a class="navbar-brand brand" href="#">Smart Prescription Assistant</a>
+    <div>
+      <a class="btn btn-outline-primary me-2" href="{{ url_for('upload') }}">Upload Rx</a>
+      <a class="btn btn-outline-primary me-2" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5">
+  <div class="row">
+    <div class="col-md-8 mx-auto">
+      <div class="card p-4 nav-card">
+        <h3 class="mb-3">Welcome, {{ username }}</h3>
+        <p class="text-muted">Use the options below to analyze a prescription or search a medicine manually.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 border rounded">
+              <h5>Upload Prescription / Manual Search</h5>
+              <p class="small text-muted">Take a photo of the prescription to detect medicines using OCR.
+                or Type medicine name to fetch price and alternatives.
+              </p>
+              <a href="{{ url_for('upload') }}" class="btn btn-primary">Upload & Analyze</a>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="p-3 border rounded">
+              <h5>Set Reminder</h5>
+              <p class="small text-muted">Set reminder to take medicine in correct time.</p>
+              <a href="{{ url_for('set_reminder') }}" class="btn btn-primary">Go to Set Reminder</a>
+            </div>
+          </div>
+        </div>
+
+        <hr class="my-4">
+        <div class="d-flex justify-content-between">
+          <small class="text-muted">Powered by Smart Prescription Assistant</small>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
